@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AI Assistant Log Exporter",
+        "description": "This integration records your Assist requests (voice and text) locally, pseudonymizes them and lets you download them as a file. Nothing is sent anywhere automatically: you review the entries and decide yourself whether to share the file.\n\nIf you share it, it is used to train and evaluate AI models for smart home assistants and may become part of a published dataset. Please inform other people in your household whose requests are recorded.\n\nNot recorded: audio, assistant answers, exact times, device or user IDs.",
+        "data": {
+          "consent": "I understand what is recorded and want to enable recording"
+        }
+      }
+    },
+    "error": {
+      "consent_required": "Please confirm to continue."
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured. Only a single configuration is possible."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "description": "Choose what is recorded. Your recordings are in the sidebar under \"AI Logs\".",
+        "data": {
+          "recording": "Recording active",
+          "profile": "What should be recorded?",
+          "show_advanced": "Show advanced settings"
+        },
+        "data_description": {
+          "profile": "You can change this at any time. Already recorded entries can be deleted in the AI Logs panel."
+        }
+      },
+      "advanced": {
+        "title": "Advanced settings",
+        "description": "These values are prefilled from the chosen profile. If you change them, the profile becomes \"Custom\".",
+        "data": {
+          "categories": "Record these kinds of requests",
+          "agent_filter": "Assistant",
+          "strip_list_items": "Remove list contents (e.g. shopping list items)",
+          "excluded_areas": "Never record requests about these areas",
+          "blocked_words": "Never record requests containing these words",
+          "strict_mode": "Strict pseudonymization",
+          "max_entries": "Maximum number of stored entries",
+          "retention_days": "Delete entries after (0 = keep)"
+        },
+        "data_description": {
+          "strict_mode": "Also replaces generic names like \"Kitchen\" by neutral labels (\"Room 1\"). Safer, but less useful for training. Recorded entries are marked with the mode.",
+          "blocked_words": "A request is dropped if it contains one of these words."
+        }
+      }
+    }
+  },
+  "selector": {
+    "profile": {
+      "options": {
+        "balanced": "Balanced (recommended): smart home, timers, media, weather, scripts and misunderstood requests",
+        "smart_home": "Smart home only: device control, status questions and misunderstood requests",
+        "share_all": "Everything: including lists, calendar and free conversations (list contents are still removed)",
+        "custom": "Custom (set in the advanced settings)"
+      }
+    },
+    "categories": {
+      "options": {
+        "device_control": "Device control",
+        "state_query": "Status questions",
+        "timer_time": "Timers and time",
+        "media": "Media",
+        "weather": "Weather",
+        "scripts_automations": "Scripts, automations and custom sentences",
+        "lists_todos": "Lists and to-dos",
+        "calendar": "Calendar",
+        "free_chat": "Free conversation (answers without an action)",
+        "not_understood": "Not understood / failed requests"
+      }
+    },
+    "agent_filter": {
+      "options": {
+        "all": "All assistants",
+        "local": "Only requests handled by Home Assistant itself",
+        "llm": "Only requests handled by an AI model"
+      }
+    }
+  }
+}

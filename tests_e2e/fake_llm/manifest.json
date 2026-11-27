@@ -1,0 +1,11 @@
+{
+  "domain": "fake_llm",
+  "name": "Fake LLM (end-to-end tests only)",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["conversation"],
+  "documentation": "https://example.com",
+  "iot_class": "local_push",
+  "requirements": [],
+  "version": "1.0.0"
+}

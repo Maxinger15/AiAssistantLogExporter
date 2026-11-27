@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AI Assistant Log Exporter",
+        "description": "Diese Integration zeichnet deine Assist-Anfragen (Sprache und Text) lokal auf, pseudonymisiert sie und stellt sie als Datei zum Herunterladen bereit. Es wird nichts automatisch verschickt: Du siehst dir die Einträge an und entscheidest selbst, ob du die Datei teilst.\n\nWenn du sie teilst, wird sie zum Trainieren und Testen von KI-Modellen für Smart-Home-Assistenten verwendet und kann Teil eines veröffentlichten Datensatzes werden. Bitte informiere andere Personen in deinem Haushalt, deren Anfragen aufgezeichnet werden.\n\nNicht aufgezeichnet werden: Audio, Antworten des Assistenten, genaue Uhrzeiten, Geräte- oder Benutzer-IDs.",
+        "data": {
+          "consent": "Ich habe verstanden, was aufgezeichnet wird, und möchte die Aufzeichnung aktivieren"
+        }
+      }
+    },
+    "error": {
+      "consent_required": "Bitte bestätige, um fortzufahren."
+    },
+    "abort": {
+      "single_instance_allowed": "Bereits eingerichtet. Es ist nur eine Konfiguration möglich."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einstellungen",
+        "description": "Wähle, was aufgezeichnet wird. Deine Aufzeichnungen findest du in der Seitenleiste unter „AI Logs“.",
+        "data": {
+          "recording": "Aufzeichnung aktiv",
+          "profile": "Was soll aufgezeichnet werden?",
+          "show_advanced": "Erweiterte Einstellungen anzeigen"
+        },
+        "data_description": {
+          "profile": "Du kannst das jederzeit ändern. Bereits aufgezeichnete Einträge kannst du im Panel „AI Logs“ löschen."
+        }
+      },
+      "advanced": {
+        "title": "Erweiterte Einstellungen",
+        "description": "Die Werte sind mit dem gewählten Profil vorbelegt. Wenn du sie änderst, wird das Profil zu „Benutzerdefiniert“.",
+        "data": {
+          "categories": "Diese Arten von Anfragen aufzeichnen",
+          "agent_filter": "Assistent",
+          "strip_list_items": "Listeninhalte entfernen (z. B. Einträge der Einkaufsliste)",
+          "excluded_areas": "Anfragen zu diesen Bereichen nie aufzeichnen",
+          "blocked_words": "Anfragen mit diesen Wörtern nie aufzeichnen",
+          "strict_mode": "Strikte Pseudonymisierung",
+          "max_entries": "Maximale Anzahl gespeicherter Einträge",
+          "retention_days": "Einträge löschen nach (0 = behalten)"
+        },
+        "data_description": {
+          "strict_mode": "Ersetzt auch allgemeine Namen wie „Küche“ durch neutrale Bezeichnungen („Raum 1“). Sicherer, aber weniger nützlich fürs Training. Aufgezeichnete Einträge werden mit dem Modus markiert.",
+          "blocked_words": "Eine Anfrage wird verworfen, wenn sie eines dieser Wörter enthält."
+        }
+      }
+    }
+  },
+  "selector": {
+    "profile": {
+      "options": {
+        "balanced": "Ausgewogen (empfohlen): Smart Home, Timer, Medien, Wetter, Skripte und nicht verstandene Anfragen",
+        "smart_home": "Nur Smart Home: Gerätesteuerung, Statusabfragen und nicht verstandene Anfragen",
+        "share_all": "Alles: auch Listen, Kalender und freie Unterhaltungen (Listeninhalte werden trotzdem entfernt)",
+        "custom": "Benutzerdefiniert (in den erweiterten Einstellungen festgelegt)"
+      }
+    },
+    "categories": {
+      "options": {
+        "device_control": "Gerätesteuerung",
+        "state_query": "Statusabfragen",
+        "timer_time": "Timer und Uhrzeit",
+        "media": "Medien",
+        "weather": "Wetter",
+        "scripts_automations": "Skripte, Automationen und eigene Sätze",
+        "lists_todos": "Listen und To-dos",
+        "calendar": "Kalender",
+        "free_chat": "Freie Unterhaltung (Antworten ohne Aktion)",
+        "not_understood": "Nicht verstandene / fehlgeschlagene Anfragen"
+      }
+    },
+    "agent_filter": {
+      "options": {
+        "all": "Alle Assistenten",
+        "local": "Nur Anfragen, die Home Assistant selbst bearbeitet",
+        "llm": "Nur Anfragen, die ein KI-Modell bearbeitet"
+      }
+    }
+  }
+}

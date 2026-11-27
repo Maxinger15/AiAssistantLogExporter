@@ -1,0 +1,60 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # Daily, so that changes in Home Assistant beta and dev show up early.
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+jobs:
+  hacs:
+    name: HACS validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration
+
+  hassfest:
+    name: Hassfest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: uv pip install --system -r requirements_test.txt
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Test
+        run: pytest -q
+
+  e2e:
+    name: End-to-end (Home Assistant ${{ matrix.tag }})
+    runs-on: ubuntu-latest
+    # A failing dev build is an early warning, not a broken release.
+    continue-on-error: ${{ matrix.tag == 'dev' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [stable, beta, dev]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install aiohttp
+        run: pip install aiohttp
+      - name: Run end-to-end test
+        run: python tests_e2e/run_e2e.py --tag ${{ matrix.tag }}
